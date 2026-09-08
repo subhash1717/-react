@@ -1,0 +1,33 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #887070;
+  color: #333;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+.card {
+  background: #f14916;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(116, 55, 40, 0.762);
+  padding: 16px;
+  margin: 16px;
+}
+.navbar {
+  background: #c1be0f;
+  padding: 17px;
+  color: white;
+  text-align: center;
+  margin: 6px;
+}
