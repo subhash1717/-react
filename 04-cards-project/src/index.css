@@ -17,6 +17,7 @@ body {
   background-color: #111;
   padding: 30px;
   flex-wrap: wrap;
+  justify-content: center;
  
 }
 .card {
