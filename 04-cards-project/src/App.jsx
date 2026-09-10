@@ -1,0 +1,140 @@
+import React from "react";
+import Card from "./components/card.jsx";
+
+function App() {
+  const jobOpenings = [
+    {
+      brandLogo:
+        "https://media.wired.com/photos/5926ffe47034dc5f91bed4e8/master/w_1604,h_802,c_limit/google-logo.jpg",
+      name: "Google",
+      datePosted: "5 days ago",
+      post: "Frontend Developer",
+      tag1: "Full Time",
+      tag2: "Senior Level",
+      pay: "$45/hour",
+      location: "Mumbai, India",
+    },
+    {
+      brandLogo:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTseOigip8VbgjIR-vVHWxYyPZhEL2QLbxmP-eql1Pkew&s=10",
+      name: "Microsoft",
+      datePosted: "1 week ago",
+      post: "React Developer",
+      tag1: "Full Time",
+      tag2: "Junior Level",
+      pay: "$32/hour",
+      location: "Bangalore, India",
+    },
+    {
+      brandLogo:
+        "https://techdocs.akamai.com/identity-cloud/img/social-login/identity-providers/amazon-logo.png",
+      name: "Amazon",
+      datePosted: "3 days ago",
+      post: "Backend Developer",
+      tag1: "Full Time",
+      tag2: "Senior Level",
+      pay: "$42/hour",
+      location: "Hyderabad, India",
+    },
+    {
+      brandLogo:
+        "data:image/png;base64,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",
+      name: "Flipkart",
+      datePosted: "2 weeks ago",
+      post: "UI/UX Designer",
+      tag1: "Part Time",
+      tag2: "Junior Level",
+      pay: "$25/hour",
+      location: "Delhi, India",
+    },
+    {
+      brandLogo:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSb3Dp6LGqzsOBieU6FJkMhSrca1HVTzYdbk0gE3O7Ng&s",
+      name: "Spotify",
+      datePosted: "4 days ago",
+      post: "Product Designer",
+      tag1: "Full Time",
+      tag2: "Mid Level",
+      pay: "$38/hour",
+      location: "Pune, India",
+    },
+    {
+      brandLogo:
+        "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMwAAACUCAMAAADoITZaAAAAclBMVEUQEBCwBg/lCRMAERCICxGqBhBbDRATEBG2BRB5Cw8FEBA5DxCtBg6zBhDoCROeCBDcCRMiEBGiBQ/vCRSXBQ+RBA4vDxF0Cw99Ag2MCA/KBxG7BxDQCBI+DhBrCw9QCw/DBRJMDxBFDxEnDw8dEA/6CBWhA+C/AAADT0lEQVR4nO2b227jIBRFbQO52BgcDLEdu86t/f9fHJykDSfSjDSah85Wz3qspYolNnC4JMsYhmEYhmEYhmEYhmEYhmEYhmEYhmF+FmXKdzfm31jvCOQT4bsa+BeI1dSkrMTnl/XsbMJW/Onf/B+I42QSPsLXl/V2rJ9sBgiZukgwh/3nsFlvN3mCRJBZuSa1ab9yhikzERkHLaNUS4ImHjnDlAkF6Zr50WpMGTWmXdOeoGVqb9KYmd09Z6gyU2rTPpoNKmPzNGfmAC2jPJkCmuOt3aAy2h/IqPHIMrlVROaULVMAqoyzTWJjmm5pOKqM8ifSNQpZRntFKprTReDK5JYsNabokGXUQHLW2jWwjA4q3dWY6SyAZezQmKRvbqVzByqTKzmmU0CrY7XZ1agygexqTBHnM1wZ39PSeRtlco0po52saUkjslmBysScyVSmaKsyymhQGb+lpzRBzE6hyljpyBatiTIOVEa70NOcnVfWKVAZ5eVL6XyxadcgycScDZbINCtvYWVckA0Jmh08qIxecjaSrjn03j7nMySZOGhizgqyew4h6Ro0mRBISVMoGWU0pIx2/rWkkQFUJq40fng5pYl/cKAyMWcDOQ1sa+lRZbT1cpOOGXMYnjnDkrnlzNOlJuYMVUZZ373kbPAKVEZb25ELATPJACqz5Ky/kJyZMDjICeC21MiMljSjtApTJnbNcJ3JRXojPaiMVmrYi4JMAWEAlYk2UUbRC87ealAZHSpxpg82+kfO8GRyXwlBTmmMGkBl8ihTioHkbOrv5RmozIXkrAj3nOHJ1FGmvJK3NMU4oMrYqsxET3N2LwJQZY6kpGmc17gy5U7TnAWFK5MJciFgJg8tc5xoziywTPZS0myWQYMrI+lF+rINwJWp6Jst5YBlYs7oFs1Cy8yk2GygZcqSzGdGqxpXJhP0efDBQsu80S0atEwm6IONGnjMZK+lc+OgZd5pzhSyTCbGl1MaDJmbRb1ZGN1TZv5obzwe1WHI5OOmXm4zZN/N82r3KVPupJTBqs1pakx0sggyb/Pq/FZV++vufVksn19KIcrs/bqv3s7H1Sw7AJnkB7S//SiEEOA/rWUYhmEYhmEYhmEYhmEYhmEYhmEYhvnZ/ALx/ka9NJwOuwAAAABJRU5ErkJggg==",
+      name: "Netflix",
+      datePosted: "3 weeks ago",
+      post: "Software Engineer",
+      tag1: "Full Time",
+      tag2: "Senior Level",
+      pay: "$50/hour",
+      location: "Mumbai, India",
+    },
+    {
+      brandLogo:
+        "data:image/png;base64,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",
+      name: "Adobe",
+      datePosted: "10 weeks ago",
+      post: "Graphic Designer",
+      tag1: "Part Time",
+      tag2: "Mid Level",
+      pay: "$28/hour",
+      location: "Chennai, India",
+    },
+    {
+      brandLogo:
+        "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMcAAACUCAMAAAAQwc2tAAAAYFBMVEX///8EBwgAAADk5OQYGBilpaU3ODjBwcJ0dXUnKCjo6ekAAwXPz89wcHDe3t4jJCTv7+/29vaGh4dgYWGOjo62trZYWFhERUUvLy8REhJSUlI9PT2YmZmqq6seHh7Y2Njwbs9EAAAEEklEQVR4nO2da3eyMAzHbRyCXOSuAuK+/7d8YD47cwxsgSR4cvp/tTe2/EYvSZqG3c7KysrKyspqjtLE39PJT1IOCD8si6huDlRq6qgoQ5+Y4uR4MdAr9pwTIUXqnLtOFL26Xs4O2fAKI4CAgaJXABCFNBjugeVdfAvg4FJglKwUD5JSAgYJSLgBRg+CPEeSyxYYHcglQeXItsHoQDJMjP0mo+qLA/aIHNFWGB1IhIfhXzfkuOLZWk61fBsPHlr++8pB48gXvY7/Np+qqp+/lzSTY2Ek9ewH6B/6eDnnkZcVt1tRZF6Un5t4CQvUWEtv2MzrvHvYa57dBl5E2nkut+wcz0WBBmsvLOdM86D3Hlp3YrVMT67jVbNI4IplnLR34347iroNXw8EP2wvMxwAuLdIHM6HKUfvNJgsk76bG78T+MBasAw5uneR702duPSzNnwnzBwdRfM5q9nwaETCywHqMH8YOyYeJisHxNkS8+HkGTTNyAGXhWtj2h60bfNxQDRvZjwrPOsaZ+OAYo3l4Hua1pk4AmjXRcyS28tli4kDI6bhvFq2eDhAYQTL2hcgLBxQ4Rg/TjXdBQMHKKw+bmqyD3qOAG5IXezSbGqyM3BAhBfbT6b2EXoOOGIG+/yJuU7OEcDyXXxM4fjIIucALD/tW8V4N8QcEOGGkLuRNRoMJ+aAO/6xlzu2i9BydEsu/jlkMhbWp+WAGneSPzQWKSPlAIW2A/7SyG5Iy1FjHkv8aOSFUHIEuMdET/p70kLJAVea1/EVDOLkQDwkGuhPbJ+QA9sieVY5nOmEHHBFanlMQ0eEkoNm0X1oONMpOSjTvEI2Doh1v0idyBtXVGrNmYEfQsih3Tz206lu+mPknI1Da+lO5z/AUcvRMnEE+umxiuPExGGQg7OKY+Co03F42qm6imMQOaHj0HtQqzjSjIlDH5hexbFzmDj0jvk6DpeFAwyMxKmYmhlHyMNRta5O08mlZhzPJi/duDLQ5AGTCcfnr/8Cez6DkYw4KiEcd8vxVhw840rIPJey7krZB6XYJXLsRCl2uxQ/qpHh10qJM0iJ+8iJwwmJi0qJU8s5NxByjiPlXE3KOaeYc2cpeQBS8jLE5MlQ5S2N3KKweWRDSc7r69rPReRZisl7FZOHLCUvXEnJ0xdzb0LKPZY++I5zOXzje0UKqQTP5ve8cEDe4N6dmHuQfU8i7qX2Xcm4J6yk3NtWUu7RKyl1DRbVmYjfsM6Eml33w7QWyxZ5Ge9dh0VKXRyCOkUz6nrh1SmSUjdqZR2v4l3qeK2sq6bepa6amDp3UuoOSqkDKaYup5Q6qWLq1kqpI9wnDfKDABBU2hZSZ1tM3XMxdejFfBdgJ+U7Db1kfDfjSyK+Y2JlZWVlZSVI/wDORWDCi3xgogAAAABJRU5ErkJggg==",
+      name: "Uber",
+      datePosted: "6 days ago",
+      post: "Data Analyst",
+      tag1: "Full Time",
+      tag2: "Junior Level",
+      pay: "$30/hour",
+      location: "Bangalore, India",
+    },
+    {
+      brandLogo:
+        "data:image/png;base64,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",
+      name: "Salesforce",
+      datePosted: "2 months ago",
+      post: "Cloud Engineer",
+      tag1: "Full Time",
+      tag2: "Senior Level",
+      pay: "$48/hour",
+      location: "Hyderabad, India",
+    },
+    {
+      brandLogo:
+        "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMIAAACUCAMAAAD26AbpAAAAkFBMVEX////wW1//WmD/WF7/TlXwW2HwWFz//Pz/9fX/Vlz/UlnwVlr/R0/+oqX/jpHwVFj/5ufvT1T/hIj/wcP/Q0v+09P/x8j/Zmv/sbPvSk//eX3/2Nn/P0fxaGzxY2f4trjydnrxbnL0iIvzfYH97e773d7/bHH/mZzvREn0k5buOkD2oqT6ysv9cnb/Mz3/q62TIEYQAAAL70lEQVR4nO1c6ZqquhKVeVIhKiCNiiK0uqWP7/92N6mKikzq3gr0/Vx/uo0BaqWSmhIcDD744IMP7kBLXc/zXEfrWpC/hXPcLleCIKw222PStTB/gzQmxFIFBtUiJHa6FuhZ6BEhQh6ERHrXQj0F/UBU4RaqffhVHLY2l1u1bEvlbOy4a7EehxYHfOBX6zjerlc2kgh+D4cIlwFZzUM2d/RwvuItUdeiPYh0ZeGYp5cmZwt6UVdpw3X9gR7DkJNRfvXqB1gdJP4VS9rbo7C3LlmPgcM+60iqZ6AtbVjJRX+cgJ+zVp0I9RymMI32XumLKBAUukLKX/QNyUZVFMWumPMaTqVN78OlyBIoBaFqymcKWKW+G9ZkzQyqFVeF13psURLquudqwAlPwsovM/QX/VaDFqhNwdCWclAEtde+YR6w+U7qfHDIfLTSazUkS5WOMjnUJZpolNRlj9Uwt+8EQinYK3veokzPwdmw9WrXKoGq4WBTCuq6t1koBNmKUG2OEC7VQo+Dbm3VaI4Q1CgpgtXX1XBCn9A8SRyIY4N+roYElEAOd7pBNqEqvVQDmiO1aSUwpKS3KSiao3qfcIZ2ADX0MWCNIJRe3VMCddGK2k81JOgTHiizoIu2+qcGLLzsH6lQQKQkBNO3y/QcNF6geKgzGqXgzSI9i6g5RL0FGqWeBazJWlUeMUcIDdXQLxc9hXxMcB/s7goQivRJDcmaBqDlEFV3wiyKoix0CuOtQW3P7lMWjbUj+1YJTnRY2SSgsJbx9DZyyqDUTXpUU2I+QbHWN23Hjc1q8lh4sa3N6eZb2ICwN73ZR8z2JZ8QLomK4nNYZJN33CEGrH1Rg7Zhmc6NY55atlCEread2RpddNuy1sADce1cAc+77LTRxUDObCwrN+gZKV7UIfTYVlh0dLU6oYAM7MDeHqPjlgTIQhWucy3B1dCP/QY6nqzOeB1PZwMSW2p8nv1hbIHjyMd2aJSsPqiBB57rq3GZwxyxlvmpHy2tQqajQ/W1F9s+KcuYldx+gg5bbWohcwghLc3n/REErHYPdt/YnFbymzco2r6Y+7hBcevEfqDg0QZ4KpybNGAuK6oAkHDmzegUSXVeFjvAfkIu2tFJzfxIcb/w2oAz7m7J491Il8VEOGQU7G15leqgniDHbR5AzN2tGrQj8wnWJicFhHzkWI5+tCP7JshZUV70OLYgaD2clcqi7HxtDioZlRkZpNc3lYsj2ONu1YAuwM7PGqiIkarcHink6SZ25xmoppZrkNETFNBKqepbhWzGHL3TTfJVISiCr4Wb+DoJOlaDvmE5DRndLF0IQau2STDbDG5TO1TDsrPUZ2qx/Y5C0u+gUS2nxRgUFTyZC8Ge3VXqo28hyi4OOBwXqdhlcIquDe6BhYAKN9IKMhtSy2K4vK2xqhA72dviTYQOUx8saBWS/gFf4+XmAcyjEjVt+1hN/y1wMEorjR8Gfn+KUyOpCeqmWAjoxL2xVEexl6V2DWYSGRWawaRWJZoY7BUnWBtI2JOVqhI7eAZ1dWuTnE3dxgjmF6SDyh7EN5X7TRi9FiqmER5dqMjRHFCD3X6wx3f6KzdfD1gjcsrdq3IDbY6bb62vBpwt1UFmCIYyyJcgjzBbrMpEuZxztALMX+q0j/sH6nWSJZie1uTJqLW23VvYmPc6+4LEePq2znLy/PvR3YkXAXP82urDgdyEPriDUp+e3bnbW6D9aR43B6a3xQ/t4Fq26hcsFmiCVmcS1E/sdf0z51gqxhR6hDqpX6861PraLdVDEbIqrzlDh4HH8C3DxKiBMCawrZZjINdRlabDCime9qdON4FKvRo0VR5DnGktziSw5Fbzbh96Ajt28JwzOTV1diCMXbXo3eDosl15JPgC9ByCsIHtqqo0Lt8ZeCotmlVPrYsWcsBaNu6WFOvcJeAbGi2u5+lDgdn0+mZbZVEmDwwae0dhcAg4g+CurRm1rQVIeJvOoyKwZsEW/l1TgxOpxQw6XD0Ul/H3d4T77xUmkEErLe74JOAXqvKXPPTcRLqjsHQFN2wzc4NBu1PAwgIkX84Vxfo8PCiGtJo/81y+SS4NI6PzFnQjB14xaDX35AlBgyvSDntUwOaBueTum7KPNwGPZ9efZEn4OiAHB3MHyqF2pms8GH+PqHXAAlZtrOrwt4WDtUZjQuRQH2OccKek5SOTPAKqzgG0jB+6wMqXxvnYpNru4yHdO1HUG5BBAVut4uAcA1zDJEapkpiv7H3VzxhEeGxGbb0yrEFIoKhkVJBKi/jEyc3+5Ly2yaZIOeF8uygM6+x1VLa/sIxyD9ejDR56oTlO7m1hbcQVY1nraV7WaMknWSevryZLtr+gKEJAjlmaJImTTuMgQAJUptvVOV3xk1XWfh97qUP7p96BcGZ2q475inRN+Ok7EljLzWZFgrM/Vsm6mCCE64uztgOy2myW9M/5hw06ez+Jvw4vwCuDlnX92QibVKxb52hfD+zddA9aN0Y5HC1byZ+DBOlse10dAKZrOyf4ha816vSsZxgLxIItN87EIkpcH/55sUKsvPwWEeL7b228F1o2Wu0JGifVDoLN0W1KDnT3uAkC/F0M2n2/HGU9OG6rJe5xbe3//Nmv4nma3H2XJ0nnW4V2/2Nvj+Hd7h988MEHH/w2aI6bVll3J2R44jaseyfHn5OdvJAn5Udru8VwOFw87Lr0CesvvVS2B7EbSqIk/5TatZEsSpL8OIWxKUmG/1LZHkMiSyLFolRSYhTE5yiIYicUUpkxEIelMsDvoaBzLZTW7e+hMJjQtSCaYqn9F1HQJ7Jpfpdz319EYTBwo6q05VdRqEaPKWi6fm/biXbR8hTqLmHtly9yFO4/4e+hpztfXiyG33Ndn48oHOad6d8d9c4Jazg5mvc1pF2cAVIYOCNxtliYP8fLb9tGcKUWTozZYib/ePoNBWcnQf/5Wwoz6ViWDWZDjdnkZA5lmTk05z9Zlv+b0n9ogzzc7YYm7SJzCsbUH7JLJGMonvia/5qxfiOZ9RMlU56EOQpTUcbmoT9/vS48H30Ag4EOjVGYsX8YBdYmicBR4hTY58sl8g9ymLAm37jcS/bdMwUaq+T6T17NITPw7pIEQlZQ4O20g3GmwD+juKbvXChAXwO/MP2EUxAl6fwANg5fr61vOLKBY0P/mKZYpQV8smz43/6FAhVE8n0D9Wd+6WcK7Ca0nwF3MkdnCqy/6Psm9pfHL+UwkVHpo2mWReNFnRYMeTcNndDTNaRgivRzON2JIKA8v1CQf6apk06/2AfjKzlTMMVRFrrRDiaUZLzySIML4yJ/4XTWp/CxTEESz9sHSMHwXfishd9MQuNb5xRMvrWS+vST5IecgvmDwZbm+tBr8kI17OAB48sCm5qVFMzLBiJSkC+Rhw4Le5YhBePrfKcRu5GccYskXh6QMIMlzV5XtU+++GCdkbEFeZcC9QsXeEBpV6TgDdn1Xtk7z1n/4et+zgr0bUyuDY9SuE6EBG7hFymEsxoKDnuCmXvkP8Jl95Nz7yQ8TwEn+6xEYVFDIfliDd8vo+AxWy3ntPo8BW3HZsbiYQr65LUUQGLzVGj4VVoIfSbf+J8ofFevhToKjv/atcAt0rVc9DKLVEshgv4vPOADfkHeXQY1Mh7xC9Lw6hfA387cRgqSeAmxHQhkhy8s72UQhMk7/gjv+yEKNCriMoQT8M4soGugQO025+x+o7N+ZZDkAwfz55TqmrvDGPo+BSr0LkycbOzjBcwgNFGgUesoTRxvwh/w0gM+6TlSHc5mmK08RIElLxQYxZqTc6RaS4FqmnbHzIpGqq/NGCLjko2c8QiFHEw0B80UcpArajv/BG0uXx+CcX45aytRMKWrRDzEaqIg5foPv19fqg9F2TQkSMr8EU1ZTMidF4ZpLBgFmbbIOQpD+tE/mfwSUx7zMWW1M/nnSgGv18fsev9EJyk+Qh6/pQAwnXz71D387PRkNx6P2bZCMmH/UC7JmP1zyVG0iH1xGqRjeoVIL7kM6Yh9cTl3kfLr9RP9ZzIfuNj/a/euwzGa43qe+/DwgJxO5mXhEyOaPtn/gw8++H/C/wCAeO4P4XBL4AAAAABJRU5ErkJggg==",
+      name: "Airbnb",
+      datePosted: "1 week ago",
+      post: "Full Stack Developer",
+      tag1: "Full Time",
+      tag2: "Mid Level",
+      pay: "$40/hour",
+      location: "Gurgaon, India",
+    },
+  ];
+
+  console.log(jobOpenings);
+
+  return (
+    <div className="parent">
+      {jobOpenings.map(function (elem, idx) {
+        return <div key={idx}>
+            <Card
+            company={elem.name}
+            post={elem.post}
+            postDate={elem.datePosted}
+            tag1={elem.tag1}
+            tag2={elem.tag2}
+            img={elem.brandLogo}
+            pay={elem.pay}
+            location={elem.location}
+          />
+        </div>
+      })}
+    </div>
+  );
+}
+
+export default App;
