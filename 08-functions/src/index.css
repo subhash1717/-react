@@ -1,0 +1,47 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'helvetica neue';
+}
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+input{
+    margin: 10px;
+    padding: 10px 20px;
+}
+
+.box{
+    height: 700px;
+    width: 500px;
+    background-color: brown;
+    margin: 20px 30px;
+    padding: 20px 40px;
+}
+.page1 {
+    height: 100vh;
+    width: 100%;
+    background: #784040;
+}
+.page2 {
+    height: 100vh;
+    width: 100%;
+    background: #bb1616;
+}
+.page3 {
+    height: 100vh;
+    width: 100%;
+    background: #7b6d6d;
+}
+
+.child {
+    height: 100px;
+    width: 100px;
+    background-color: aqua;
+    margin: 15px 20px;
+    padding: 30px 40px;
+}
