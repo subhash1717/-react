@@ -1,0 +1,18 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font: optional;
+}
+h1{
+  margin: 5px 50px;
+  padding: 10px 10px;
+  background-color: brown;
+  color: white;
+  width: fit-content;
+}
+
+button{
+  padding: 5px 5px;
+  margin: 5px 50px;
+}
