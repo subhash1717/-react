@@ -70,7 +70,7 @@ const App = () => {
   const [num, setNum] = useState(10)
   const btnclicked = ()=>{
     setNum(prev=>(prev+1))
-    setNum(prev=>(prev+1))
+    setNum(prev=>(prev+1))//batch update
     setNum(prev=>(prev+1))
     console.log(num)
   }
